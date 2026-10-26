@@ -68,9 +68,13 @@ public class MicrodroidCapabilitiesTest extends MicrodroidDeviceTestBase {
     @VsrTest(requirements = "VSR-7.1-001.004")
     public void avfIsRequired() {
         assumeVsrCompliant();
+        // On 24Q3 (202404), the AVF feature XML was in system. In 25Q2, it moved to vendor.
+        // Thus a newer GSI flashed on an older vendor image will not have AVF declared on any
+        // partition.
+        int minVendorApiLevel = isGsi() ? 202504 : 202404;
         assume().withMessage("Requirement doesn't apply due to vendor API level")
                 .that(getVendorApiLevel())
-                .isAtLeast(202404);
+                .isAtLeast(minVendorApiLevel);
         boolean avfSupported =
                 getContext().getPackageManager().hasSystemFeature(FEATURE_VIRTUALIZATION_FRAMEWORK);
         assertWithMessage("Device doesn't support AVF").that(avfSupported).isTrue();
