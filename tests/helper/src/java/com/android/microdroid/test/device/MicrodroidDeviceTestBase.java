@@ -237,8 +237,12 @@ public abstract class MicrodroidDeviceTestBase {
         return new File("/system/system_ext/etc/init/init.gsi.rc").exists();
     }
 
+    /**
+     * @return The vendor API level that the device as a whole must conform to, this value should be
+     *     available on both GRF and non-GRF devices.
+     */
     protected static int getVendorApiLevel() {
-        return SystemProperties.getInt("ro.board.api_level", 0);
+        return SystemProperties.getInt("ro.vendor.api_level", -1);
     }
 
     protected void assumeSupportedDevice() {
